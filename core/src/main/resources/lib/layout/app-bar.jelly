@@ -37,6 +37,9 @@ THE SOFTWARE.
     <st:attribute name="icon" since="TODO">
       Optional icon for the application bar
     </st:attribute>
+    <st:attribute name="apiHref">
+      Optional link to the remote API page
+    </st:attribute>
     Generates a row containing the page title and an optional set of controls
   </st:documentation>
 
@@ -55,6 +58,18 @@ THE SOFTWARE.
     </div>
     <div class="jenkins-app-bar__controls">
       <d:invokeBody/>
+      <j:choose>
+        <j:when test="${attrs.apiHref != null}">
+          <a class="jenkins-button jenkins-button--tertiary" href="${attrs.apiHref}">
+            ${%REST API}
+          </a>
+        </j:when>
+        <j:when test="${it.api != null}">
+          <a class="jenkins-button jenkins-button--tertiary" href="api/">
+            ${%REST API}
+          </a>
+        </j:when>
+      </j:choose>
     </div>
   </div>
 </j:jelly>

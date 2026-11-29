@@ -66,6 +66,18 @@ THE SOFTWARE.
 
             <div class="app-build-bar__controls">
               <l:actions it="${it.object}" />
+              <j:choose>
+                <j:when test="${it.api != null}">
+                  <a class="jenkins-button jenkins-button--tertiary app-build-bar__controls__api" href="api/">
+                    ${%REST API}
+                  </a>
+                </j:when>
+                <j:when test="${it.object.api != null}">
+                  <a class="jenkins-button jenkins-button--tertiary app-build-bar__controls__api" href="${rootURL}/${it.object.url}api/">
+                    ${%REST API}
+                  </a>
+                </j:when>
+              </j:choose>
             </div>
           </div>
 
